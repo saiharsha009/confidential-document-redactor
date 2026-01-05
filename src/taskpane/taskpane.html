@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Redactor</title>
+    <link rel="stylesheet" href="./taskpane.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Confidential Document Redactor</h1>
+            <p>Redacts emails, phone numbers, and SSNs. Adds a confidential header.</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="panel">
+        <div class="card">
+          <h2>Actions</h2>
+          <p class="muted">
+            Click the button to enable tracking (if supported), insert the header, and redact sensitive values.
+            All redactions are wrapped in content controls tagged <code>REDACT</code>.
+          </p>
+
+          <div class="actions">
+            <button id="redactBtn" class="primary">Redact Sensitive Information</button>
+            <button id="clearStatusBtn" class="ghost" type="button">Clear status</button>
+          </div>
+
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card tips">
+          <h2>What counts as sensitive?</h2>
+          <ul>
+            <li>Email addresses (e.g., name@domain.com)</li>
+            <li>US-style phone numbers (various formats)</li>
+            <li>SSNs (e.g., 123-45-6789)</li>
+          </ul>
+          <p class="muted small">
+            Tip: We redact based on detected literal strings found in the document text, then replace each occurrence in the body.
+          </p>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <span class="muted small">Runs in Word on web/desktop. Tracking is enabled only where the API supports it.</span>
+      </footer>
+    </div>
+
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script type="module" src="./taskpane.ts"></script>
+  </body>
+</html>
